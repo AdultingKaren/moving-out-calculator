@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo Living Calculator — by Karen</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F4;
+    --ink: #1A1A18;
+    --ink-muted: #6B6B65;
+    --ink-faint: #B0AFA8;
+    --accent: #C84B2F;
+    --accent-light: #FAE8E3;
+    --success: #2A6B45;
+    --success-light: #E3F2EA;
+    --warn: #7A5C1E;
+    --warn-light: #FDF4E3;
+    --border: #E5E3DC;
+    --white: #FFFFFF;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 360px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .input-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .input-row:first-child { padding-top: 0; }
+
+  .row-label { font-size: 14px; color: var(--ink); flex: 1; }
+  .row-sub { font-size: 11px; color: var(--ink-faint); display: block; margin-top: 2px; }
+
+  .peso-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    transition: border-color 0.15s;
+  }
+
+  .peso-wrap:focus-within { border-color: var(--ink); }
+
+  .peso-sign { font-size: 13px; color: var(--ink-muted); font-weight: 500; }
+
+  .peso-wrap input {
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 90px;
+    text-align: right;
+    outline: none;
+  }
+
+  .peso-wrap input::placeholder { color: var(--ink-faint); }
+
+  .salary-card {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .salary-label { font-size: 15px; font-weight: 500; color: var(--white); }
+  .salary-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .salary-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: border-color 0.15s;
+  }
+
+  .salary-input-wrap:focus-within { border-color: rgba(255,255,255,0.6); }
+
+  .salary-sign { font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 500; }
+
+  .salary-input-wrap input {
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    width: 110px;
+    text-align: right;
+    outline: none;
+  }
+
+  .salary-input-wrap input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.75rem 0;
+  }
+
+  .results-label {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .metric {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 0.75rem;
+    text-align: center;
+  }
+
+  .metric-lbl { font-size: 11px; color: var(--ink-muted); margin-bottom: 6px; display: block; }
+  .metric-val { font-size: 18px; font-weight: 500; color: var(--ink); display: block; }
+
+  .verdict {
+    border-radius: 16px;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+    transition: all 0.2s ease;
+  }
+
+  .verdict.pass { background: var(--success-light); border-color: #A8D4B8; }
+  .verdict.warn { background: var(--warn-light); border-color: #E5C97A; }
+  .verdict.fail { background: var(--accent-light); border-color: #F0B8A8; }
+
+  .verdict-emoji { font-size: 24px; margin-bottom: 8px; display: block; }
+  .verdict-title { font-family: var(--serif); font-size: 20px; margin-bottom: 6px; color: var(--ink); }
+  .verdict-body { font-size: 14px; line-height: 1.6; color: var(--ink-muted); }
+
+  .verdict.pass .verdict-title { color: var(--success); }
+  .verdict.pass .verdict-body { color: #3A7A55; }
+  .verdict.warn .verdict-title { color: var(--warn); }
+  .verdict.warn .verdict-body { color: #8A6820; }
+  .verdict.fail .verdict-title { color: var(--accent); }
+  .verdict.fail .verdict-body { color: #A03A22; }
+
+  .tip-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ink);
+    border-radius: 0 12px 12px 0;
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .tip-box p { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+  .tip-box strong { color: var(--ink); font-weight: 500; }
+
+  .footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .footer p { font-size: 12px; color: var(--ink-faint); line-height: 1.7; }
+  .footer a { color: var(--ink-muted); text-decoration: none; font-weight: 500; }
+  .footer a:hover { color: var(--ink); }
+
+  @media (max-width: 400px) {
+    .metric-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .metric-val { font-size: 15px; }
+    .salary-card { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .salary-input-wrap input { width: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-tag">Solo Living ng Babaeng Trentahin</span>
+  <h1>Kaya mo na bang bumukod?</h1>
+  <p>I-fill in ang iyong monthly income at expected bills — makikita mo agad kung handa ka na.</p>
+</div>
+
+<div class="main">
+
+  <span class="section-label">Monthly income</span>
+  <div class="salary-card">
+    <div>
+      <p class="salary-label">Monthly salary / income</p>
+      <p class="salary-sub">Take-home pay after tax</p>
+    </div>
+    <div class="salary-input-wrap">
+      <span class="salary-sign">₱</span>
+      <input type="number" id="salary" placeholder="20000" min="0" oninput="calculate()">
+    </div>
+  </div>
+
+  <span class="section-label">Expected monthly bills</span>
+  <div class="card">
+    <div class="input-row">
+      <span class="row-label">Rent<span class="row-sub">Karen's tip: cap at ₱7,500</span></span>
+      <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="rent" value="7500" min="0" oninput="calculate()"></div>
+    </div>
+    <div class="input-row">
+      <span class="row-label">Water<span class="row-sub">Estimate max</span></span>
+      <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="water" value="300" min="0" oninput="calculate()"></div>
+    </div>
+    <div class="input-row">
+      <span class="row-label">Electricity<span class="row-sub">Estimate max</span></span>
+      <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="electricity" value="1000" min="0" oninput="calculate()"></div>
+    </div>
+    <div class="input-row">
+      <span class="row-label">Internet</span>
+      <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="internet" value="899" min="0" oninput="calculate()"></div>
+    </div>
+    <div class="input-row">
+      <span class="row-label">Food<span class="row-sub">Estimate ₱5,000 to start</span></span>
+      <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="food" value="5000" min="0" oninput="calculate()"></div>
+    </div>
+    <div class="input-row">
+      <span class="row-label">Others<span class="row-sub">Transport, toiletries, laundry...</span></span>
+      <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="others" value="0" min="0" oninput="calculate()"></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="results-label">Your results</p>
+
+  <div class="metric-grid">
+    <div class="metric">
+      <span class="metric-lbl">Total bills</span>
+      <span class="metric-val" id="total-bills">₱14,699</span>
+    </div>
+    <div class="metric">
+      <span class="metric-lbl">What's left</span>
+      <span class="metric-val" id="remaining">—</span>
+    </div>
+    <div class="metric">
+      <span class="metric-lbl">Bills % of income</span>
+      <span class="metric-val" id="percent">—</span>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict">
+    <span class="verdict-emoji" id="verdict-emoji">👆</span>
+    <p class="verdict-title" id="verdict-title">Enter your income above</p>
+    <p class="verdict-body" id="verdict-body">I-fill in ang iyong monthly salary para makita ang resulta.</p>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Karen's 50% rule:</strong> Ang bills mo dapat hindi lalagpas ng 50% ng sahod mo. Yung kalahati, para sa bills. Yung kalahati, para sa sarili mo — savings, emergency fund, buhay.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>Made with love by <strong>Karen</strong><br>
+  <a href="https://www.tiktok.com" target="_blank">@sololivingbabaengtrentahin</a> on TikTok<br><br>
+  <span style="font-size:11px;">Hindi ito financial advice. Based on personal experience lang. 🤍</span></p>
+</div>
+
+<script>
+function fmt(n) {
+  return '₱' + Math.round(n).toLocaleString('en-PH');
+}
+function val(id) {
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+function calculate() {
+  var salary = val('salary');
+  var bills = val('rent') + val('water') + val('electricity') + val('internet') + val('food') + val('others');
+  var remaining = salary - bills;
+  var pct = salary > 0 ? (bills / salary) * 100 : 0;
+
+  document.getElementById('total-bills').textContent = fmt(bills);
+  document.getElementById('remaining').textContent = salary > 0 ? fmt(remaining) : '—';
+  document.getElementById('percent').textContent = salary > 0 ? Math.round(pct) + '%' : '—';
+
+  var verdict = document.getElementById('verdict');
+  var vEmoji = document.getElementById('verdict-emoji');
+  var vTitle = document.getElementById('verdict-title');
+  var vBody = document.getElementById('verdict-body');
+
+  if (salary <= 0) {
+    verdict.className = 'verdict';
+    vEmoji.textContent = '👆';
+    vTitle.textContent = 'Enter your income above';
+    vBody.textContent = 'I-fill in ang iyong monthly salary para makita ang resulta.';
+    return;
+  }
+
+  if (pct <= 50) {
+    verdict.className = 'verdict pass';
+    vEmoji.textContent = '✅';
+    vTitle.textContent = 'Go na. Kaya mo!';
+    vBody.textContent = 'Ang bills mo ay ' + Math.round(pct) + '% lang ng income mo. May matitira kang ' + fmt(remaining) + ' — enough para sa savings at emergency fund. Bumukod ka na!';
+  } else if (pct <= 70) {
+    verdict.className = 'verdict warn';
+    vEmoji.textContent = '⚠️';
+    vTitle.textContent = 'Pwede, pero maingat.';
+    vBody.textContent = 'Ang bills mo ay ' + Math.round(pct) + '% ng income mo. Kaya mo, pero konti lang ang matitira (' + fmt(remaining) + '). Subukang bawasan ang rent o hanapin ng dagdag na kita bago bumukod.';
+  } else {
+    verdict.className = 'verdict fail';
+    vEmoji.textContent = '❌';
+    vTitle.textContent = 'Hindi pa. Mag-adjust muna.';
+    vBody.textContent = 'Ang bills mo ay ' + Math.round(pct) + '% ng income mo — masyadong mataas. Bawasan ang rent o hanapin ng mas mataas na kita bago bumukod. Kaya mo, hindi pa lang ngayon.';
+  }
+}
+calculate();
+</script>
+</body>
+</html>
