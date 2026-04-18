@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solo Living Calculator — by Karen</title>
+<title>Moving Out Calculator — by Adulting Karen</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -267,7 +267,7 @@
 <div class="hero">
   <span class="hero-tag">Solo Living ng Babaeng Trentahin</span>
   <h1>Kaya mo na bang bumukod?</h1>
-  <p>I-fill in ang iyong monthly income at expected bills — makikita mo agad kung handa ka na.</p>
+  <p>I-fill in mo lang yung monthly income at expected bills mo tapos makikita mo agad kung handa ka na.</p>
 </div>
 
 <div class="main">
@@ -287,23 +287,23 @@
   <span class="section-label">Expected monthly bills</span>
   <div class="card">
     <div class="input-row">
-      <span class="row-label">Rent<span class="row-sub">Karen's tip: cap at ₱7,500</span></span>
+      <span class="row-label">Rent<span class="row-sub">Ilagay mo kung magkano ang tingin mong kaya mo.</span></span>
       <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="rent" value="7500" min="0" oninput="calculate()"></div>
     </div>
     <div class="input-row">
-      <span class="row-label">Water<span class="row-sub">Estimate max</span></span>
+      <span class="row-label">Water<span class="row-sub">Kung mag-isa ka lang, mataas na yung P300.</span></span>
       <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="water" value="300" min="0" oninput="calculate()"></div>
     </div>
     <div class="input-row">
-      <span class="row-label">Electricity<span class="row-sub">Estimate max</span></span>
+      <span class="row-label">Electricity<span class="row-sub">Mataas na rin yung 1,000 kung wala ka namang aircon.</span></span>
       <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="electricity" value="1000" min="0" oninput="calculate()"></div>
     </div>
     <div class="input-row">
-      <span class="row-label">Internet</span>
+      <span class="row-label">Internet<span class="row-sub">Depende sa plan na kukunin mo.</span></span>
       <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="internet" value="899" min="0" oninput="calculate()"></div>
     </div>
     <div class="input-row">
-      <span class="row-label">Food<span class="row-sub">Estimate ₱5,000 to start</span></span>
+      <span class="row-label">Food<span class="row-sub">Estimate ko nasa ₱5,000 to start</span></span>
       <div class="peso-wrap"><span class="peso-sign">₱</span><input type="number" id="food" value="5000" min="0" oninput="calculate()"></div>
     </div>
     <div class="input-row">
@@ -338,7 +338,7 @@
   </div>
 
   <div class="tip-box">
-    <p><strong>Karen's 50% rule:</strong> Ang bills mo dapat hindi lalagpas ng 50% ng sahod mo. Yung kalahati, para sa bills. Yung kalahati, para sa sarili mo — savings, emergency fund, buhay.</p>
+    <p><strong>Tip ko::</strong> Ang bills mo dapat hindi lalagpas ng 50% ng sahod mo. Yung kalahati, para sa bills. Yung kalahati, para sa sarili mo — savings, emergency fund, buhay.</p>
   </div>
 
 </div>
@@ -387,12 +387,12 @@ function calculate() {
   } else if (pct <= 70) {
     verdict.className = 'verdict warn';
     vEmoji.textContent = '⚠️';
-    vTitle.textContent = 'Pwede, pero maingat.';
+    vTitle.textContent = 'Pwede, pero pag-isipan mo pa.';
     vBody.textContent = 'Ang bills mo ay ' + Math.round(pct) + '% ng income mo. Kaya mo, pero konti lang ang matitira (' + fmt(remaining) + '). Subukang bawasan ang rent o hanapin ng dagdag na kita bago bumukod.';
   } else {
     verdict.className = 'verdict fail';
     vEmoji.textContent = '❌';
-    vTitle.textContent = 'Hindi pa. Mag-adjust muna.';
+    vTitle.textContent = 'Hindi pa siguro time. Mag-adjust muna.';
     vBody.textContent = 'Ang bills mo ay ' + Math.round(pct) + '% ng income mo — masyadong mataas. Bawasan ang rent o hanapin ng mas mataas na kita bago bumukod. Kaya mo, hindi pa lang ngayon.';
   }
 }
